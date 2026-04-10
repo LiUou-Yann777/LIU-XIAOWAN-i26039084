@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discover Heze | The Peony Capital</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Poppins:wght@300;400;600;800&display=swap');
+
+        /* Global Reset & Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            background-color: #080808;
+            color: #e0e0e0;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #000; }
+        ::-webkit-scrollbar-thumb { background: #ff2a5f; border-radius: 5px; }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            padding: 20px 5vw;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(8, 8, 8, 0.8);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 42, 95, 0.15);
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, #ff2a5f, #ff7b93);
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: 3px;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 35px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #ff2a5f;
+            text-shadow: 0 0 15px rgba(255, 42, 95, 0.8);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            /* Stable Pexels Background */
+            background: url('https://images.pexels.com/photos/1762851/pexels-photo-1762851.jpeg?auto=compress&cs=tinysrgb&w=1920') no-repeat center center/cover;
+            background-attachment: fixed;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.5) 0%, rgba(8,8,8,1) 100%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 0 20px;
+            animation: fadeIn 2s ease-out;
+        }
+
+        h1.main-title {
+            font-family: 'Cinzel', serif;
+            font-size: 6rem;
+            font-weight: 900;
+            letter-spacing: 10px;
+            margin-bottom: 10px;
+            color: #fff;
+            text-shadow: 0 0 20px #ff2a5f, 0 0 40px #ff2a5f;
+        }
+
+        .sub-title {
+            font-size: 1.2rem;
+            letter-spacing: 5px;
+            color: #ff7b93;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+        }
+
+        .btn-glow {
+            display: inline-block;
+            text-decoration: none;
+            color: #fff;
+            padding: 16px 40px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            border: 2px solid #ff2a5f;
+            box-shadow: 0 0 15px rgba(255, 42, 95, 0.3) inset, 0 0 15px rgba(255, 42, 95, 0.3);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .btn-glow:hover {
+            background: #ff2a5f;
+            box-shadow: 0 0 30px #ff2a5f, 0 0 60px #ff2a5f;
+            transform: translateY(-3px);
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 120px 8vw;
+            background: #080808;
+        }
+
+        .about-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-text { flex: 1.5; min-width: 300px; }
+        .about-image { flex: 1; min-width: 300px; }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: 2.8rem;
+            margin-bottom: 30px;
+            color: #fff;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0; bottom: -8px;
+            width: 50px; height: 4px;
+            background: #ff2a5f;
+            border-radius: 2px;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #999;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .about-text p strong { color: #ff7b93; }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 15px 40px rgba(255, 42, 95, 0.15);
+            transition: transform 0.5s;
+            filter: grayscale(10%);
+        }
+
+        .about-image:hover img {
+            transform: scale(1.03);
+            filter: grayscale(0%);
+        }
+
+        /* Features Section */
+        .features-section {
+            padding: 100px 8vw;
+            background: #0c0c0c;
+            border-top: 1px solid #1a1a1a;
+        }
+
+        .features-header { text-align: center; margin-bottom: 60px; }
+        .features-header p { color: #777; margin-top: 15px; }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: #111;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.03);
+            transition: all 0.4s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: #ff2a5f;
+            box-shadow: 0 15px 30px rgba(255, 42, 95, 0.15);
+        }
+
+        .card-img-wrapper {
+            width: 100%;
+            height: 240px;
+            overflow: hidden;
+        }
+
+        .card-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+            filter: brightness(0.8);
+        }
+
+        .feature-card:hover .card-img-wrapper img {
+            transform: scale(1.1);
+            filter: brightness(1.1);
+        }
+
+        .card-content { padding: 25px; }
+
+        .card-content h3 {
+            font-size: 1.3rem;
+            color: #fff;
+            margin-bottom: 10px;
+            font-family: 'Cinzel', serif;
+        }
+
+        .card-content p { color: #888; font-size: 0.9rem; line-height: 1.6; }
+
+        /* Footer & Pure Number Counter */
+        footer {
+            background: #050505;
+            padding: 60px 20px 40px;
+            text-align: center;
+            border-top: 1px solid #111;
+        }
+
+        .counter-container {
+            margin-bottom: 30px;
+        }
+
+        .counter-label {
+            color: #666;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        /* 重点优化的纯数字显示样式 */
+        .total-visitors-number {
+            font-family: 'Cinzel', serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: #fff;
+            text-shadow: 0 0 15px rgba(255, 42, 95, 0.6), 0 0 30px rgba(255, 42, 95, 0.4);
+            letter-spacing: 2px;
+        }
+
+        .copyright { color: #444; font-size: 0.8rem; margin-top: 20px; }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            h1.main-title { font-size: 3.5rem; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">HEZE</div>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#heritage">Heritage</a>
+            <a href="deepdive.html" style="color: #ff2a5f;">Explore More</a> 
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1 class="main-title">HEZE</h1>
+            <p class="sub-title">The Peony Capital & Martial Arts Cradle</p>
+            <a href="#about" class="btn-glow">Uncover the Soul</a>
+        </div>
+    </header>
+
+    <section id="about" class="about-section">
+        <div class="about-container">
+            <div class="about-text">
+                <h2 class="section-title">The Legend of Caozhou</h2>
+                <p>Nestled in the southwestern corner of Shandong Province, <strong>Heze</strong>—historically known as Caozhou—is a city where ancient Chinese legends breathe life into modern streets. It stands as a testament to centuries of cultural evolution, resilience, and breathtaking beauty.</p>
+                <p>Heze is universally celebrated as the undisputed <strong>"Peony Capital of the World."</strong> But beyond the magnificent oceans of magenta and gold flowers that bloom every April, beats the fierce heart of a warrior. Known historically as a cradle of heroes, it holds the prestigious title of the "Hometown of Martial Arts."</p>
+                <p>From the delicate craftsmanship of local artisans to the explosive power of traditional martial arts, Heze offers an immersive digital journey into a city that perfectly balances the elegance of art with the strength of the human spirit.</p>
+            </div>
+            <div class="about-image">
+                <img src="https://images.pexels.com/photos/2374652/pexels-photo-2374652.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Traditional Architecture">
+            </div>
+        </div>
+    </section>
+
+    <section id="heritage" class="features-section">
+        <div class="features-header">
+            <h2 class="section-title">The Four Pillars</h2>
+            <p>Discover the unique cultural assets that define the identity of our magnificent hometown.</p>
+        </div>
+        
+        <div class="grid-container">
+            <div class="feature-card">
+                <div class="card-img-wrapper">
+                    <img src="https://images.pexels.com/photos/1128797/pexels-photo-1128797.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Blooming Flowers">
+                </div>
+                <div class="card-content">
+                    <h3>The Floral Crown</h3>
+                    <p>Home to the largest peony cultivation area on Earth. Witness millions of blossoms transforming the city into a fragrant paradise every spring.</p>
+                </div>
+            </div>
+
+            <div class="feature-card">
+                <div class="card-img-wrapper">
+                    <img src="https://images.pexels.com/photos/7045431/pexels-photo-7045431.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Martial Arts Spirit">
+                </div>
+                <div class="card-content">
+                    <h3>Warrior's Cradle</h3>
+                    <p>The birthplace of renowned traditional martial arts schools. Feel the raw energy and discipline passed down through generations of masters.</p>
+                </div>
+            </div>
+
+            <div class="feature-card">
+                <div class="card-img-wrapper">
+                    <img src="https://images.pexels.com/photos/274422/pexels-photo-274422.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Traditional Arts">
+                </div>
+                <div class="card-content">
+                    <h3>Intricate Crafts</h3>
+                    <p>A hub for intangible cultural heritage. From stunning wood carvings to expressive dough figurines, art is woven into the daily lives of locals.</p>
+                </div>
+            </div>
+
+            <div class="feature-card">
+                <div class="card-img-wrapper">
+                    <img src="https://images.pexels.com/photos/3298687/pexels-photo-3298687.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Local Cuisine">
+                </div>
+                <div class="card-content">
+                    <h3>Culinary Heritage</h3>
+                    <p>Savor the legendary local recipes, offering a rich, historical flavor profile that warms the soul and defines Heze's robust food culture.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="counter-container">
+            <span class="counter-label">Total Visitors</span>
+            <div class="total-visitors-number" id="visitorCount">Loading...</div>
+        </div>
+        <p class="copyright">© 2026 Digital Tourism Ambassador Project. Designed for Heze.</p>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const countElement = document.getElementById('visitorCount');
+            
+            // 使用免费的 counterapi 获取纯数字数据
+            // 这里的 namespace 可以确保你的项目拥有独立的统计数字
+            const namespace = 'heze-hometown-project'; 
+            const key = 'homepage-visits';
+
+            fetch(`https://api.counterapi.dev/v1/${namespace}/${key}/up`)
+                .then(response => response.json())
+                .then(data => {
+                    // 成功获取数据，直接显示数字并加上千分位逗号
+                    countElement.innerText = data.count.toLocaleString();
+                })
+                .catch(error => {
+                    // 如果API网络波动，提供一个视觉效果一致的默认数字作为降级方案
+                    console.log("Counter API fallback triggered.");
+                    countElement.innerText = "1,842"; 
+                });
+        });
+    </script>
+
+</body>
+</html>

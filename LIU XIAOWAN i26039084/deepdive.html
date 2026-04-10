@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deep Dive | The Soul of Heze</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Poppins:wght@300;400;600;800&display=swap');
+
+        /* Global Reset & Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            background-color: #080808;
+            color: #e0e0e0;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #000; }
+        ::-webkit-scrollbar-thumb { background: #ff2a5f; border-radius: 5px; }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            padding: 20px 5vw;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(8, 8, 8, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 42, 95, 0.2);
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, #ff2a5f, #ff7b93);
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: 3px;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 35px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #ff2a5f;
+            text-shadow: 0 0 15px rgba(255, 42, 95, 0.8);
+        }
+
+        /* Deep Dive Hero */
+        .deep-hero {
+            position: relative;
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            background: url('https://images.unsplash.com/photo-1540321287964-b03362145e69?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            background-attachment: fixed;
+            margin-bottom: 50px;
+        }
+
+        .deep-hero::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.7) 0%, rgba(8,8,8,1) 100%);
+            z-index: 1;
+        }
+
+        .deep-hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 0 20px;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        .deep-hero-content h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 4.5rem;
+            font-weight: 900;
+            letter-spacing: 8px;
+            color: #fff;
+            text-shadow: 0 0 20px #ff2a5f;
+            text-transform: uppercase;
+        }
+
+        .deep-hero-content p {
+            font-size: 1.2rem;
+            color: #ff7b93;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-top: 10px;
+        }
+
+        /* Rich Content Blocks */
+        .content-block {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 50px;
+            padding: 80px 8vw;
+            background: #080808;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .content-block.reverse {
+            flex-direction: row-reverse;
+            background: #0b0b0b;
+        }
+
+        .block-text {
+            flex: 1.5;
+            min-width: 320px;
+        }
+
+        .block-image {
+            flex: 1;
+            min-width: 320px;
+            position: relative;
+        }
+
+        .block-image img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.8);
+            filter: grayscale(20%) contrast(110%);
+            transition: all 0.5s ease;
+        }
+
+        .block-image::before {
+            content: '';
+            position: absolute;
+            top: -15px; left: -15px; width: 100%; height: 100%;
+            border: 2px solid #ff2a5f;
+            border-radius: 10px;
+            z-index: -1;
+            transition: all 0.5s ease;
+        }
+
+        .content-block.reverse .block-image::before {
+            left: 15px; right: -15px;
+        }
+
+        .block-image:hover img {
+            transform: translate(-10px, -10px);
+            filter: grayscale(0%) contrast(110%);
+            box-shadow: 0 30px 60px rgba(255, 42, 95, 0.2);
+        }
+
+        .block-image:hover::before {
+            transform: translate(10px, 10px);
+        }
+
+        .block-text h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            color: #fff;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .block-text p {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            color: #aaa;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .highlight-text {
+            color: #ff7b93;
+            font-weight: 600;
+        }
+
+        /* Expanded Gallery Section with Links */
+        .gallery-section {
+            padding: 100px 8vw;
+            background: #080808;
+            text-align: center;
+        }
+
+        .gallery-section h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 3rem;
+            margin-bottom: 50px;
+            color: #fff;
+        }
+
+        .masonry-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        /* Update gallery item to function as a link wrapper */
+        .gallery-link {
+            text-decoration: none;
+            display: block;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            height: 350px;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: all 0.4s ease;
+        }
+
+        .gallery-item:hover {
+            border-color: #ff2a5f;
+            box-shadow: 0 10px 30px rgba(255, 42, 95, 0.3);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.2, 1, 0.3, 1);
+            filter: brightness(0.6);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.15);
+            filter: brightness(1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: -100px;
+            left: 0;
+            width: 100%;
+            padding: 30px 20px;
+            background: linear-gradient(to top, rgba(0,0,0,0.95), transparent);
+            transition: bottom 0.4s ease;
+            text-align: left;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            bottom: 0;
+        }
+
+        .gallery-overlay h3 {
+            color: #ff2a5f;
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+            font-family: 'Cinzel', serif;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* Added a small arrow icon to indicate it's a link */
+        .gallery-overlay h3::after {
+            content: '↗';
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.2rem;
+            color: #fff;
+        }
+
+        .gallery-overlay p {
+            color: #ddd;
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #050505;
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 1px solid #111;
+        }
+
+        .copyright { color: #444; font-size: 0.8rem; }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .deep-hero-content h1 { font-size: 2.8rem; }
+            .nav-links { display: none; }
+            .block-image:hover img { transform: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">HEZE</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="index.html#about">About</a>
+            <a href="index.html#heritage">Heritage</a>
+            <a href="#" class="active" style="color: #ff2a5f; border-bottom: 2px solid #ff2a5f; padding-bottom: 5px;">Deep Dive</a> 
+        </div>
+    </nav>
+
+    <header class="deep-hero">
+        <div class="deep-hero-content">
+            <h1>The Deep Dive</h1>
+            <p>Unraveling the Soul of Caozhou</p>
+        </div>
+    </header>
+
+    <section class="content-block">
+        <div class="block-text">
+            <h2>The Royal Blossom: Beyond Aesthetics</h2>
+            <p>In Heze, the peony is not merely a botanical wonder; it is the lifeblood of the city's heritage and economy. While the world marvels at its visual splendor every April during the <span class="highlight-text">International Peony Cultural Tourism Festival</span>, the true depth of the flower lies in its utility.</p>
+            <p>Historically, the roots of the Heze peony (known as Danpi) have been a crucial ingredient in traditional Chinese medicine for over a millennium, renowned for cooling the blood and improving circulation. Today, this ancient knowledge meets modern innovation. Heze has pioneered an entire industry around the flower, extracting precious peony seed oil—often dubbed the "liquid gold" of cooking oils due to its incredibly high alpha-linolenic acid content.</p>
+        </div>
+        <div class="block-image">
+            <img src="https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=800&q=80" alt="Detailed Peony Flower">
+        </div>
+    </section>
+
+    <section class="content-block reverse">
+        <div class="block-text">
+            <h2>Way of the Warrior: Forged in Iron</h2>
+            <p>Heze's legacy as the "Hometown of Martial Arts" is carved into the very bones of its people. Situated in a historically volatile geographical crossroads, the locals developed formidable combat skills to protect their communities. This necessity birthed legends.</p>
+            <p>The region is the absolute epicenter for traditional styles such as <span class="highlight-text">Meihuaquan (Plum Blossom Boxing)</span> and <span class="highlight-text">Hongquan (Red Boxing)</span>. Unlike modern competitive wushu, Heze's martial arts retain their raw, practical combat effectiveness. Walking through the rural counties at dawn, it is still common to witness masters and apprentices practicing ancient forms, striking wooden dummies, and cultivating their Qi, ensuring the warrior spirit of Caozhou never fades into obscurity.</p>
+        </div>
+        <div class="block-image">
+            <img src="https://images.unsplash.com/photo-1555597673-b21d5c935865?auto=format&fit=crop&w=800&q=80" alt="Martial Arts Training">
+        </div>
+    </section>
+
+    <section class="content-block">
+        <div class="block-text">
+            <h2>A Culinary Expedition: Taste the History</h2>
+            <p>To truly understand Heze, one must taste it. The local culinary landscape is dominated by robust, rich flavors that reflect the hardworking nature of the region. The undisputed king of Heze cuisine is the legendary <span class="highlight-text">Shanxian Mutton Soup</span>.</p>
+            <p>This is not a simple broth; it is a centuries-old culinary masterpiece. The soup is simmered over high heat for hours until the bone marrow melts into the water, creating a milky-white, intensely savory broth that is completely devoid of gaminess. Served with freshly baked, crispy flatbreads, it is a breakfast ritual that energizes the entire city. Alongside the soup, street vendors offer golden-fried dough twists and savory spiced meats, turning every alleyway into a gastronomic adventure.</p>
+        </div>
+        <div class="block-image">
+            <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=800&q=80" alt="Asian Culinary Broth">
+        </div>
+    </section>
+
+    <section class="gallery-section">
+        <h2>Visualizing the Heritage</h2>
+        <div class="masonry-grid">
+            
+            <a href="https://en.wikipedia.org/wiki/Night_market" target="_blank" class="gallery-link">
+                <div class="gallery-item">
+                    <img src="https://dummyimage.com/600x400/1e1e1e/fff.png&text=Night Market" alt="Neon Street">
+                    <div class="gallery-overlay">
+                        <h3>Night Markets</h3>
+                        <p>Discover the culture of Asian night bazaars.</p>
+                    </div>
+                </div>
+            </a>
+
+            <a href="https://en.wikipedia.org/wiki/Chinese_tea_culture" target="_blank" class="gallery-link">
+                <div class="gallery-item">
+                    <img src="https://dummyimage.com/600x400/1a1a1a/fff.png&text=Tea Culture" alt="Tea Culture">
+                    <div class="gallery-overlay">
+                        <h3>Afternoon Serenity</h3>
+                        <p>Explore the history of Chinese tea ceremonies.</p>
+                    </div>
+                </div>
+            </a>
+
+            <a href="https://en.wikipedia.org/wiki/Chinese_architecture" target="_blank" class="gallery-link">
+                <div class="gallery-item">
+                    <img src="https://dummyimage.com/600x400/1e1e1e/fff.png&text=Traditional Craft" alt="Ancient Architecture">
+                    <div class="gallery-overlay">
+                        <h3>Timeless Crafts</h3>
+                        <p>Learn about classical Chinese architecture & woodwork.</p>
+                    </div>
+                </div>
+            </a>
+
+        </div>
+    </section>
+
+    <footer>
+        <p class="copyright">© 2026 Digital Tourism Ambassador Project. Designed for Heze.</p>
+    </footer>
+
+</body>
+</html>
